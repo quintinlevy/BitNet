@@ -1,0 +1,6 @@
+model,engine,file_size_GB,weights_MiB,kv_MiB,compute_MiB,output_MiB,total_runtime_MiB
+bitnet-b1.58-2B,BitNet,1.188,1124.8,150.0,255.5,0.5,1530.8
+llama3.2-1B-f16,llama.cpp-cpu,2.48,2357.3,64.0,545.0,1.0,2967.3
+llama3.2-1B-Q4_K_M,llama.cpp-cpu,0.808,762.8,64.0,545.0,1.0,1372.9
+qwen2.5-1.5B-f16,llama.cpp-cpu,3.56,3389.8,56.0,627.5,1.2,4074.5
+qwen2.5-1.5B-Q4_K_M,llama.cpp-cpu,1.117,1060.0,56.0,627.5,1.2,1744.7
