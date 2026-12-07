@@ -150,22 +150,36 @@ def avg_acc(m: str):
 
 
 # ---------------------------------------------------------------------------
-# Fig 1: tokens/s vs. threads (CPU). Solid = engine used for results; dashed = old engine.
+# Fig 1: tokens/s vs. thread count (CPU).
+#   Color      = model.
+#   Line style = engine: solid = current llama.cpp (b13034),
+#                        dashed = BitNet's engine (bitnet.cpp, paper era).
+# BitNet itself only runs on BitNet's engine, so its line is dashed too.
 # ---------------------------------------------------------------------------
+from matplotlib.lines import Line2D
+
 fig, ax = plt.subplots()
-series = {"BitNet 2B": bitnet, **cpu_new}
 for m in MODELS:
-    if m in series:
-        xs = sorted(series[m])
-        ax.plot(xs, [series[m][x] for x in xs], marker="o", ms=3, color=COLOR[m], label=m)
-    if m in cpu_old:
-        xs = sorted(cpu_old[m])
-        ax.plot(xs, [cpu_old[m][x] for x in xs], marker="o", ms=3, ls="--", color=COLOR[m],
-                label=f"{m} (BitNet's engine)")
+    if m == "BitNet 2B":
+        runs = [(bitnet, "--")]
+    else:
+        runs = [(cpu_new.get(m), "-"), (cpu_old.get(m), "--")]
+    for sweep, ls in runs:
+        if sweep:
+            xs = sorted(sweep)
+            ax.plot(xs, [sweep[x] for x in xs], marker="o", ms=3, ls=ls, color=COLOR[m])
 ax.set_xlabel("CPU threads")
 ax.set_ylabel("Generation speed (tokens/s)")
 ax.set_xticks(sorted(set(bitnet) | {t for s in cpu_new.values() for t in s}))
-ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1, 1))
+
+# Legend 1: one colored patch per model. Legend 2: what the line styles mean.
+model_handles = [Line2D([], [], color=COLOR[m], marker="o", ms=3, ls="none", label=m)
+                 for m in MODELS if m == "BitNet 2B" or m in cpu_new]
+style_handles = [Line2D([], [], color="black", ls="-", label="llama.cpp b13034"),
+                 Line2D([], [], color="black", ls="--", label="BitNet's engine (bitnet.cpp)")]
+first = ax.legend(handles=model_handles, fontsize=7, loc="upper left", bbox_to_anchor=(1, 1))
+ax.add_artist(first)
+ax.legend(handles=style_handles, fontsize=7, loc="lower left", bbox_to_anchor=(1, 0), handlelength=2.5)
 save(fig, "fig1_cpu_threads")
 
 # ---------------------------------------------------------------------------
