@@ -1,0 +1,951 @@
+Read 154711 bytes from binary file data\arc-easy-validation.bin
+build: 3960 (40ed0f290) with Clang 19.1.5 for x64
+llama_model_loader: loaded meta data with 24 key-value pairs and 332 tensors from external\BitNet\models\BitNet-b1.58-2B-4T\ggml-model-i2_s.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = bitnet-b1.58
+llama_model_loader: - kv   1:                               general.name str              = bitnet2b
+llama_model_loader: - kv   2:                    bitnet-b1.58.vocab_size u32              = 128256
+llama_model_loader: - kv   3:                bitnet-b1.58.context_length u32              = 4096
+llama_model_loader: - kv   4:              bitnet-b1.58.embedding_length u32              = 2560
+llama_model_loader: - kv   5:                   bitnet-b1.58.block_count u32              = 30
+llama_model_loader: - kv   6:           bitnet-b1.58.feed_forward_length u32              = 6912
+llama_model_loader: - kv   7:          bitnet-b1.58.rope.dimension_count u32              = 128
+llama_model_loader: - kv   8:          bitnet-b1.58.attention.head_count u32              = 20
+llama_model_loader: - kv   9:       bitnet-b1.58.attention.head_count_kv u32              = 5
+llama_model_loader: - kv  10:               tokenizer.ggml.add_bos_token bool             = true
+llama_model_loader: - kv  11: bitnet-b1.58.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  12:                bitnet-b1.58.rope.freq_base f32              = 500000.000000
+llama_model_loader: - kv  13:                          general.file_type u32              = 40
+llama_model_loader: - kv  14:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  15:                      tokenizer.ggml.tokens arr[str,128256]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  16:                      tokenizer.ggml.scores arr[f32,128256]  = [0.000000, 0.000000, 0.000000, 0.0000...
+llama_model_loader: - kv  17:                  tokenizer.ggml.token_type arr[i32,128256]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  18:                      tokenizer.ggml.merges arr[str,280147]  = ["Ġ Ġ", "Ġ ĠĠĠ", "ĠĠ ĠĠ", "...
+llama_model_loader: - kv  19:                tokenizer.ggml.bos_token_id u32              = 128000
+llama_model_loader: - kv  20:                tokenizer.ggml.eos_token_id u32              = 128001
+llama_model_loader: - kv  21:            tokenizer.ggml.padding_token_id u32              = 128001
+llama_model_loader: - kv  22:                    tokenizer.chat_template str              = {% for message in messages %}{% if lo...
+llama_model_loader: - kv  23:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:  121 tensors
+llama_model_loader: - type  f16:    1 tensors
+llama_model_loader: - type i2_s:  210 tensors
+llm_load_vocab: missing pre-tokenizer type, using: 'default'
+llm_load_vocab:                                             
+llm_load_vocab: ************************************        
+llm_load_vocab: GENERATION QUALITY WILL BE DEGRADED!        
+llm_load_vocab: CONSIDER REGENERATING THE MODEL             
+llm_load_vocab: ************************************        
+llm_load_vocab:                                             
+llm_load_vocab: control token: 128095 '<|reserved_special_token_90|>' is not marked as EOG
+llm_load_vocab: control token: 128188 '<|reserved_special_token_183|>' is not marked as EOG
+llm_load_vocab: control token: 128127 '<|reserved_special_token_122|>' is not marked as EOG
+llm_load_vocab: control token: 128116 '<|reserved_special_token_111|>' is not marked as EOG
+llm_load_vocab: control token: 128133 '<|reserved_special_token_128|>' is not marked as EOG
+llm_load_vocab: control token: 128152 '<|reserved_special_token_147|>' is not marked as EOG
+llm_load_vocab: control token: 128193 '<|reserved_special_token_188|>' is not marked as EOG
+llm_load_vocab: control token: 128098 '<|reserved_special_token_93|>' is not marked as EOG
+llm_load_vocab: control token: 128135 '<|reserved_special_token_130|>' is not marked as EOG
+llm_load_vocab: control token: 128178 '<|reserved_special_token_173|>' is not marked as EOG
+llm_load_vocab: control token: 128031 '<|reserved_special_token_26|>' is not marked as EOG
+llm_load_vocab: control token: 128206 '<|reserved_special_token_201|>' is not marked as EOG
+llm_load_vocab: control token: 128028 '<|reserved_special_token_23|>' is not marked as EOG
+llm_load_vocab: control token: 128047 '<|reserved_special_token_42|>' is not marked as EOG
+llm_load_vocab: control token: 128241 '<|reserved_special_token_236|>' is not marked as EOG
+llm_load_vocab: control token: 128145 '<|reserved_special_token_140|>' is not marked as EOG
+llm_load_vocab: control token: 128195 '<|reserved_special_token_190|>' is not marked as EOG
+llm_load_vocab: control token: 128226 '<|reserved_special_token_221|>' is not marked as EOG
+llm_load_vocab: control token: 128162 '<|reserved_special_token_157|>' is not marked as EOG
+llm_load_vocab: control token: 128243 '<|reserved_special_token_238|>' is not marked as EOG
+llm_load_vocab: control token: 128014 '<|reserved_special_token_9|>' is not marked as EOG
+llm_load_vocab: control token: 128213 '<|reserved_special_token_208|>' is not marked as EOG
+llm_load_vocab: control token: 128158 '<|reserved_special_token_153|>' is not marked as EOG
+llm_load_vocab: control token: 128221 '<|reserved_special_token_216|>' is not marked as EOG
+llm_load_vocab: control token: 128079 '<|reserved_special_token_74|>' is not marked as EOG
+llm_load_vocab: control token: 128246 '<|reserved_special_token_241|>' is not marked as EOG
+llm_load_vocab: control token: 128104 '<|reserved_special_token_99|>' is not marked as EOG
+llm_load_vocab: control token: 128076 '<|reserved_special_token_71|>' is not marked as EOG
+llm_load_vocab: control token: 128222 '<|reserved_special_token_217|>' is not marked as EOG
+llm_load_vocab: control token: 128172 '<|reserved_special_token_167|>' is not marked as EOG
+llm_load_vocab: control token: 128220 '<|reserved_special_token_215|>' is not marked as EOG
+llm_load_vocab: control token: 128179 '<|reserved_special_token_174|>' is not marked as EOG
+llm_load_vocab: control token: 128065 '<|reserved_special_token_60|>' is not marked as EOG
+llm_load_vocab: control token: 128249 '<|reserved_special_token_244|>' is not marked as EOG
+llm_load_vocab: control token: 128175 '<|reserved_special_token_170|>' is not marked as EOG
+llm_load_vocab: control token: 128218 '<|reserved_special_token_213|>' is not marked as EOG
+llm_load_vocab: control token: 128049 '<|reserved_special_token_44|>' is not marked as EOG
+llm_load_vocab: control token: 128119 '<|reserved_special_token_114|>' is not marked as EOG
+llm_load_vocab: control token: 128148 '<|reserved_special_token_143|>' is not marked as EOG
+llm_load_vocab: control token: 128118 '<|reserved_special_token_113|>' is not marked as EOG
+llm_load_vocab: control token: 128155 '<|reserved_special_token_150|>' is not marked as EOG
+llm_load_vocab: control token: 128093 '<|reserved_special_token_88|>' is not marked as EOG
+llm_load_vocab: control token: 128087 '<|reserved_special_token_82|>' is not marked as EOG
+llm_load_vocab: control token: 128235 '<|reserved_special_token_230|>' is not marked as EOG
+llm_load_vocab: control token: 128136 '<|reserved_special_token_131|>' is not marked as EOG
+llm_load_vocab: control token: 128173 '<|reserved_special_token_168|>' is not marked as EOG
+llm_load_vocab: control token: 128074 '<|reserved_special_token_69|>' is not marked as EOG
+llm_load_vocab: control token: 128211 '<|reserved_special_token_206|>' is not marked as EOG
+llm_load_vocab: control token: 128168 '<|reserved_special_token_163|>' is not marked as EOG
+llm_load_vocab: control token: 128109 '<|reserved_special_token_104|>' is not marked as EOG
+llm_load_vocab: control token: 128177 '<|reserved_special_token_172|>' is not marked as EOG
+llm_load_vocab: control token: 128057 '<|reserved_special_token_52|>' is not marked as EOG
+llm_load_vocab: control token: 128000 '<|begin_of_text|>' is not marked as EOG
+llm_load_vocab: control token: 128149 '<|reserved_special_token_144|>' is not marked as EOG
+llm_load_vocab: control token: 128113 '<|reserved_special_token_108|>' is not marked as EOG
+llm_load_vocab: control token: 128069 '<|reserved_special_token_64|>' is not marked as EOG
+llm_load_vocab: control token: 128056 '<|reserved_special_token_51|>' is not marked as EOG
+llm_load_vocab: control token: 128091 '<|reserved_special_token_86|>' is not marked as EOG
+llm_load_vocab: control token: 128184 '<|reserved_special_token_179|>' is not marked as EOG
+llm_load_vocab: control token: 128100 '<|reserved_special_token_95|>' is not marked as EOG
+llm_load_vocab: control token: 128124 '<|reserved_special_token_119|>' is not marked as EOG
+llm_load_vocab: control token: 128020 '<|reserved_special_token_15|>' is not marked as EOG
+llm_load_vocab: control token: 128034 '<|reserved_special_token_29|>' is not marked as EOG
+llm_load_vocab: control token: 128225 '<|reserved_special_token_220|>' is not marked as EOG
+llm_load_vocab: control token: 128002 '<|reserved_special_token_0|>' is not marked as EOG
+llm_load_vocab: control token: 128006 '<|start_header_id|>' is not marked as EOG
+llm_load_vocab: control token: 128088 '<|reserved_special_token_83|>' is not marked as EOG
+llm_load_vocab: control token: 128041 '<|reserved_special_token_36|>' is not marked as EOG
+llm_load_vocab: control token: 128215 '<|reserved_special_token_210|>' is not marked as EOG
+llm_load_vocab: control token: 128208 '<|reserved_special_token_203|>' is not marked as EOG
+llm_load_vocab: control token: 128070 '<|reserved_special_token_65|>' is not marked as EOG
+llm_load_vocab: control token: 128165 '<|reserved_special_token_160|>' is not marked as EOG
+llm_load_vocab: control token: 128180 '<|reserved_special_token_175|>' is not marked as EOG
+llm_load_vocab: control token: 128231 '<|reserved_special_token_226|>' is not marked as EOG
+llm_load_vocab: control token: 128232 '<|reserved_special_token_227|>' is not marked as EOG
+llm_load_vocab: control token: 128064 '<|reserved_special_token_59|>' is not marked as EOG
+llm_load_vocab: control token: 128036 '<|reserved_special_token_31|>' is not marked as EOG
+llm_load_vocab: control token: 128103 '<|reserved_special_token_98|>' is not marked as EOG
+llm_load_vocab: control token: 128247 '<|reserved_special_token_242|>' is not marked as EOG
+llm_load_vocab: control token: 128170 '<|reserved_special_token_165|>' is not marked as EOG
+llm_load_vocab: control token: 128123 '<|reserved_special_token_118|>' is not marked as EOG
+llm_load_vocab: control token: 128044 '<|reserved_special_token_39|>' is not marked as EOG
+llm_load_vocab: control token: 128237 '<|reserved_special_token_232|>' is not marked as EOG
+llm_load_vocab: control token: 128042 '<|reserved_special_token_37|>' is not marked as EOG
+llm_load_vocab: control token: 128192 '<|reserved_special_token_187|>' is not marked as EOG
+llm_load_vocab: control token: 128075 '<|reserved_special_token_70|>' is not marked as EOG
+llm_load_vocab: control token: 128134 '<|reserved_special_token_129|>' is not marked as EOG
+llm_load_vocab: control token: 128183 '<|reserved_special_token_178|>' is not marked as EOG
+llm_load_vocab: control token: 128045 '<|reserved_special_token_40|>' is not marked as EOG
+llm_load_vocab: control token: 128073 '<|reserved_special_token_68|>' is not marked as EOG
+llm_load_vocab: control token: 128026 '<|reserved_special_token_21|>' is not marked as EOG
+llm_load_vocab: control token: 128010 '<|reserved_special_token_5|>' is not marked as EOG
+llm_load_vocab: control token: 128194 '<|reserved_special_token_189|>' is not marked as EOG
+llm_load_vocab: control token: 128053 '<|reserved_special_token_48|>' is not marked as EOG
+llm_load_vocab: control token: 128120 '<|reserved_special_token_115|>' is not marked as EOG
+llm_load_vocab: control token: 128092 '<|reserved_special_token_87|>' is not marked as EOG
+llm_load_vocab: control token: 128086 '<|reserved_special_token_81|>' is not marked as EOG
+llm_load_vocab: control token: 128054 '<|reserved_special_token_49|>' is not marked as EOG
+llm_load_vocab: control token: 128160 '<|reserved_special_token_155|>' is not marked as EOG
+llm_load_vocab: control token: 128005 '<|reserved_special_token_3|>' is not marked as EOG
+llm_load_vocab: control token: 128050 '<|reserved_special_token_45|>' is not marked as EOG
+llm_load_vocab: control token: 128157 '<|reserved_special_token_152|>' is not marked as EOG
+llm_load_vocab: control token: 128219 '<|reserved_special_token_214|>' is not marked as EOG
+llm_load_vocab: control token: 128032 '<|reserved_special_token_27|>' is not marked as EOG
+llm_load_vocab: control token: 128159 '<|reserved_special_token_154|>' is not marked as EOG
+llm_load_vocab: control token: 128202 '<|reserved_special_token_197|>' is not marked as EOG
+llm_load_vocab: control token: 128106 '<|reserved_special_token_101|>' is not marked as EOG
+llm_load_vocab: control token: 128182 '<|reserved_special_token_177|>' is not marked as EOG
+llm_load_vocab: control token: 128111 '<|reserved_special_token_106|>' is not marked as EOG
+llm_load_vocab: control token: 128156 '<|reserved_special_token_151|>' is not marked as EOG
+llm_load_vocab: control token: 128176 '<|reserved_special_token_171|>' is not marked as EOG
+llm_load_vocab: control token: 128112 '<|reserved_special_token_107|>' is not marked as EOG
+llm_load_vocab: control token: 128084 '<|reserved_special_token_79|>' is not marked as EOG
+llm_load_vocab: control token: 128110 '<|reserved_special_token_105|>' is not marked as EOG
+llm_load_vocab: control token: 128051 '<|reserved_special_token_46|>' is not marked as EOG
+llm_load_vocab: control token: 128027 '<|reserved_special_token_22|>' is not marked as EOG
+llm_load_vocab: control token: 128167 '<|reserved_special_token_162|>' is not marked as EOG
+llm_load_vocab: control token: 128008 '<|reserved_special_token_4|>' is not marked as EOG
+llm_load_vocab: control token: 128061 '<|reserved_special_token_56|>' is not marked as EOG
+llm_load_vocab: control token: 128115 '<|reserved_special_token_110|>' is not marked as EOG
+llm_load_vocab: control token: 128203 '<|reserved_special_token_198|>' is not marked as EOG
+llm_load_vocab: control token: 128096 '<|reserved_special_token_91|>' is not marked as EOG
+llm_load_vocab: control token: 128130 '<|reserved_special_token_125|>' is not marked as EOG
+llm_load_vocab: control token: 128187 '<|reserved_special_token_182|>' is not marked as EOG
+llm_load_vocab: control token: 128094 '<|reserved_special_token_89|>' is not marked as EOG
+llm_load_vocab: control token: 128083 '<|reserved_special_token_78|>' is not marked as EOG
+llm_load_vocab: control token: 128117 '<|reserved_special_token_112|>' is not marked as EOG
+llm_load_vocab: control token: 128190 '<|reserved_special_token_185|>' is not marked as EOG
+llm_load_vocab: control token: 128046 '<|reserved_special_token_41|>' is not marked as EOG
+llm_load_vocab: control token: 128239 '<|reserved_special_token_234|>' is not marked as EOG
+llm_load_vocab: control token: 128139 '<|reserved_special_token_134|>' is not marked as EOG
+llm_load_vocab: control token: 128185 '<|reserved_special_token_180|>' is not marked as EOG
+llm_load_vocab: control token: 128141 '<|reserved_special_token_136|>' is not marked as EOG
+llm_load_vocab: control token: 128244 '<|reserved_special_token_239|>' is not marked as EOG
+llm_load_vocab: control token: 128062 '<|reserved_special_token_57|>' is not marked as EOG
+llm_load_vocab: control token: 128114 '<|reserved_special_token_109|>' is not marked as EOG
+llm_load_vocab: control token: 128030 '<|reserved_special_token_25|>' is not marked as EOG
+llm_load_vocab: control token: 128181 '<|reserved_special_token_176|>' is not marked as EOG
+llm_load_vocab: control token: 128037 '<|reserved_special_token_32|>' is not marked as EOG
+llm_load_vocab: control token: 128201 '<|reserved_special_token_196|>' is not marked as EOG
+llm_load_vocab: control token: 128207 '<|reserved_special_token_202|>' is not marked as EOG
+llm_load_vocab: control token: 128242 '<|reserved_special_token_237|>' is not marked as EOG
+llm_load_vocab: control token: 128132 '<|reserved_special_token_127|>' is not marked as EOG
+llm_load_vocab: control token: 128068 '<|reserved_special_token_63|>' is not marked as EOG
+llm_load_vocab: control token: 128150 '<|reserved_special_token_145|>' is not marked as EOG
+llm_load_vocab: control token: 128191 '<|reserved_special_token_186|>' is not marked as EOG
+llm_load_vocab: control token: 128174 '<|reserved_special_token_169|>' is not marked as EOG
+llm_load_vocab: control token: 128233 '<|reserved_special_token_228|>' is not marked as EOG
+llm_load_vocab: control token: 128245 '<|reserved_special_token_240|>' is not marked as EOG
+llm_load_vocab: control token: 128238 '<|reserved_special_token_233|>' is not marked as EOG
+llm_load_vocab: control token: 128209 '<|reserved_special_token_204|>' is not marked as EOG
+llm_load_vocab: control token: 128204 '<|reserved_special_token_199|>' is not marked as EOG
+llm_load_vocab: control token: 128001 '<|end_of_text|>' is not marked as EOG
+llm_load_vocab: control token: 128003 '<|reserved_special_token_1|>' is not marked as EOG
+llm_load_vocab: control token: 128004 '<|reserved_special_token_2|>' is not marked as EOG
+llm_load_vocab: control token: 128007 '<|end_header_id|>' is not marked as EOG
+llm_load_vocab: control token: 128011 '<|reserved_special_token_6|>' is not marked as EOG
+llm_load_vocab: control token: 128012 '<|reserved_special_token_7|>' is not marked as EOG
+llm_load_vocab: control token: 128013 '<|reserved_special_token_8|>' is not marked as EOG
+llm_load_vocab: control token: 128015 '<|reserved_special_token_10|>' is not marked as EOG
+llm_load_vocab: control token: 128016 '<|reserved_special_token_11|>' is not marked as EOG
+llm_load_vocab: control token: 128017 '<|reserved_special_token_12|>' is not marked as EOG
+llm_load_vocab: control token: 128018 '<|reserved_special_token_13|>' is not marked as EOG
+llm_load_vocab: control token: 128019 '<|reserved_special_token_14|>' is not marked as EOG
+llm_load_vocab: control token: 128021 '<|reserved_special_token_16|>' is not marked as EOG
+llm_load_vocab: control token: 128022 '<|reserved_special_token_17|>' is not marked as EOG
+llm_load_vocab: control token: 128023 '<|reserved_special_token_18|>' is not marked as EOG
+llm_load_vocab: control token: 128024 '<|reserved_special_token_19|>' is not marked as EOG
+llm_load_vocab: control token: 128025 '<|reserved_special_token_20|>' is not marked as EOG
+llm_load_vocab: control token: 128029 '<|reserved_special_token_24|>' is not marked as EOG
+llm_load_vocab: control token: 128033 '<|reserved_special_token_28|>' is not marked as EOG
+llm_load_vocab: control token: 128035 '<|reserved_special_token_30|>' is not marked as EOG
+llm_load_vocab: control token: 128038 '<|reserved_special_token_33|>' is not marked as EOG
+llm_load_vocab: control token: 128039 '<|reserved_special_token_34|>' is not marked as EOG
+llm_load_vocab: control token: 128040 '<|reserved_special_token_35|>' is not marked as EOG
+llm_load_vocab: control token: 128043 '<|reserved_special_token_38|>' is not marked as EOG
+llm_load_vocab: control token: 128048 '<|reserved_special_token_43|>' is not marked as EOG
+llm_load_vocab: control token: 128052 '<|reserved_special_token_47|>' is not marked as EOG
+llm_load_vocab: control token: 128055 '<|reserved_special_token_50|>' is not marked as EOG
+llm_load_vocab: control token: 128058 '<|reserved_special_token_53|>' is not marked as EOG
+llm_load_vocab: control token: 128059 '<|reserved_special_token_54|>' is not marked as EOG
+llm_load_vocab: control token: 128060 '<|reserved_special_token_55|>' is not marked as EOG
+llm_load_vocab: control token: 128063 '<|reserved_special_token_58|>' is not marked as EOG
+llm_load_vocab: control token: 128066 '<|reserved_special_token_61|>' is not marked as EOG
+llm_load_vocab: control token: 128067 '<|reserved_special_token_62|>' is not marked as EOG
+llm_load_vocab: control token: 128071 '<|reserved_special_token_66|>' is not marked as EOG
+llm_load_vocab: control token: 128072 '<|reserved_special_token_67|>' is not marked as EOG
+llm_load_vocab: control token: 128077 '<|reserved_special_token_72|>' is not marked as EOG
+llm_load_vocab: control token: 128078 '<|reserved_special_token_73|>' is not marked as EOG
+llm_load_vocab: control token: 128080 '<|reserved_special_token_75|>' is not marked as EOG
+llm_load_vocab: control token: 128081 '<|reserved_special_token_76|>' is not marked as EOG
+llm_load_vocab: control token: 128082 '<|reserved_special_token_77|>' is not marked as EOG
+llm_load_vocab: control token: 128085 '<|reserved_special_token_80|>' is not marked as EOG
+llm_load_vocab: control token: 128089 '<|reserved_special_token_84|>' is not marked as EOG
+llm_load_vocab: control token: 128090 '<|reserved_special_token_85|>' is not marked as EOG
+llm_load_vocab: control token: 128097 '<|reserved_special_token_92|>' is not marked as EOG
+llm_load_vocab: control token: 128099 '<|reserved_special_token_94|>' is not marked as EOG
+llm_load_vocab: control token: 128101 '<|reserved_special_token_96|>' is not marked as EOG
+llm_load_vocab: control token: 128102 '<|reserved_special_token_97|>' is not marked as EOG
+llm_load_vocab: control token: 128105 '<|reserved_special_token_100|>' is not marked as EOG
+llm_load_vocab: control token: 128107 '<|reserved_special_token_102|>' is not marked as EOG
+llm_load_vocab: control token: 128108 '<|reserved_special_token_103|>' is not marked as EOG
+llm_load_vocab: control token: 128121 '<|reserved_special_token_116|>' is not marked as EOG
+llm_load_vocab: control token: 128122 '<|reserved_special_token_117|>' is not marked as EOG
+llm_load_vocab: control token: 128125 '<|reserved_special_token_120|>' is not marked as EOG
+llm_load_vocab: control token: 128126 '<|reserved_special_token_121|>' is not marked as EOG
+llm_load_vocab: control token: 128128 '<|reserved_special_token_123|>' is not marked as EOG
+llm_load_vocab: control token: 128129 '<|reserved_special_token_124|>' is not marked as EOG
+llm_load_vocab: control token: 128131 '<|reserved_special_token_126|>' is not marked as EOG
+llm_load_vocab: control token: 128137 '<|reserved_special_token_132|>' is not marked as EOG
+llm_load_vocab: control token: 128138 '<|reserved_special_token_133|>' is not marked as EOG
+llm_load_vocab: control token: 128140 '<|reserved_special_token_135|>' is not marked as EOG
+llm_load_vocab: control token: 128142 '<|reserved_special_token_137|>' is not marked as EOG
+llm_load_vocab: control token: 128143 '<|reserved_special_token_138|>' is not marked as EOG
+llm_load_vocab: control token: 128144 '<|reserved_special_token_139|>' is not marked as EOG
+llm_load_vocab: control token: 128146 '<|reserved_special_token_141|>' is not marked as EOG
+llm_load_vocab: control token: 128147 '<|reserved_special_token_142|>' is not marked as EOG
+llm_load_vocab: control token: 128151 '<|reserved_special_token_146|>' is not marked as EOG
+llm_load_vocab: control token: 128153 '<|reserved_special_token_148|>' is not marked as EOG
+llm_load_vocab: control token: 128154 '<|reserved_special_token_149|>' is not marked as EOG
+llm_load_vocab: control token: 128161 '<|reserved_special_token_156|>' is not marked as EOG
+llm_load_vocab: control token: 128163 '<|reserved_special_token_158|>' is not marked as EOG
+llm_load_vocab: control token: 128164 '<|reserved_special_token_159|>' is not marked as EOG
+llm_load_vocab: control token: 128166 '<|reserved_special_token_161|>' is not marked as EOG
+llm_load_vocab: control token: 128169 '<|reserved_special_token_164|>' is not marked as EOG
+llm_load_vocab: control token: 128171 '<|reserved_special_token_166|>' is not marked as EOG
+llm_load_vocab: control token: 128186 '<|reserved_special_token_181|>' is not marked as EOG
+llm_load_vocab: control token: 128189 '<|reserved_special_token_184|>' is not marked as EOG
+llm_load_vocab: control token: 128196 '<|reserved_special_token_191|>' is not marked as EOG
+llm_load_vocab: control token: 128197 '<|reserved_special_token_192|>' is not marked as EOG
+llm_load_vocab: control token: 128198 '<|reserved_special_token_193|>' is not marked as EOG
+llm_load_vocab: control token: 128199 '<|reserved_special_token_194|>' is not marked as EOG
+llm_load_vocab: control token: 128200 '<|reserved_special_token_195|>' is not marked as EOG
+llm_load_vocab: control token: 128205 '<|reserved_special_token_200|>' is not marked as EOG
+llm_load_vocab: control token: 128210 '<|reserved_special_token_205|>' is not marked as EOG
+llm_load_vocab: control token: 128212 '<|reserved_special_token_207|>' is not marked as EOG
+llm_load_vocab: control token: 128214 '<|reserved_special_token_209|>' is not marked as EOG
+llm_load_vocab: control token: 128216 '<|reserved_special_token_211|>' is not marked as EOG
+llm_load_vocab: control token: 128217 '<|reserved_special_token_212|>' is not marked as EOG
+llm_load_vocab: control token: 128223 '<|reserved_special_token_218|>' is not marked as EOG
+llm_load_vocab: control token: 128224 '<|reserved_special_token_219|>' is not marked as EOG
+llm_load_vocab: control token: 128227 '<|reserved_special_token_222|>' is not marked as EOG
+llm_load_vocab: control token: 128228 '<|reserved_special_token_223|>' is not marked as EOG
+llm_load_vocab: control token: 128229 '<|reserved_special_token_224|>' is not marked as EOG
+llm_load_vocab: control token: 128230 '<|reserved_special_token_225|>' is not marked as EOG
+llm_load_vocab: control token: 128234 '<|reserved_special_token_229|>' is not marked as EOG
+llm_load_vocab: control token: 128236 '<|reserved_special_token_231|>' is not marked as EOG
+llm_load_vocab: control token: 128240 '<|reserved_special_token_235|>' is not marked as EOG
+llm_load_vocab: control token: 128248 '<|reserved_special_token_243|>' is not marked as EOG
+llm_load_vocab: control token: 128250 '<|reserved_special_token_245|>' is not marked as EOG
+llm_load_vocab: control token: 128251 '<|reserved_special_token_246|>' is not marked as EOG
+llm_load_vocab: control token: 128252 '<|reserved_special_token_247|>' is not marked as EOG
+llm_load_vocab: control token: 128253 '<|reserved_special_token_248|>' is not marked as EOG
+llm_load_vocab: control token: 128254 '<|reserved_special_token_249|>' is not marked as EOG
+llm_load_vocab: control token: 128255 '<|reserved_special_token_250|>' is not marked as EOG
+llm_load_vocab: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+llm_load_vocab: special tokens cache size = 256
+llm_load_vocab: token to piece cache size = 0.8000 MB
+llm_load_print_meta: format           = GGUF V3 (latest)
+llm_load_print_meta: arch             = bitnet-b1.58
+llm_load_print_meta: vocab type       = BPE
+llm_load_print_meta: n_vocab          = 128256
+llm_load_print_meta: n_merges         = 280147
+llm_load_print_meta: vocab_only       = 0
+llm_load_print_meta: n_ctx_train      = 4096
+llm_load_print_meta: n_embd           = 2560
+llm_load_print_meta: n_layer          = 30
+llm_load_print_meta: n_head           = 20
+llm_load_print_meta: n_head_kv        = 5
+llm_load_print_meta: n_rot            = 128
+llm_load_print_meta: n_swa            = 0
+llm_load_print_meta: n_embd_head_k    = 128
+llm_load_print_meta: n_embd_head_v    = 128
+llm_load_print_meta: n_gqa            = 4
+llm_load_print_meta: n_embd_k_gqa     = 640
+llm_load_print_meta: n_embd_v_gqa     = 640
+llm_load_print_meta: f_norm_eps       = 0.0e+00
+llm_load_print_meta: f_norm_rms_eps   = 1.0e-05
+llm_load_print_meta: f_clamp_kqv      = 0.0e+00
+llm_load_print_meta: f_max_alibi_bias = 0.0e+00
+llm_load_print_meta: f_logit_scale    = 0.0e+00
+llm_load_print_meta: n_ff             = 6912
+llm_load_print_meta: n_expert         = 0
+llm_load_print_meta: n_expert_used    = 0
+llm_load_print_meta: causal attn      = 1
+llm_load_print_meta: pooling type     = 0
+llm_load_print_meta: rope type        = 2
+llm_load_print_meta: rope scaling     = linear
+llm_load_print_meta: freq_base_train  = 500000.0
+llm_load_print_meta: freq_scale_train = 1
+llm_load_print_meta: n_ctx_orig_yarn  = 4096
+llm_load_print_meta: rope_finetuned   = unknown
+llm_load_print_meta: ssm_d_conv       = 0
+llm_load_print_meta: ssm_d_inner      = 0
+llm_load_print_meta: ssm_d_state      = 0
+llm_load_print_meta: ssm_dt_rank      = 0
+llm_load_print_meta: ssm_dt_b_c_rms   = 0
+llm_load_print_meta: model type       = 2B
+llm_load_print_meta: model ftype      = I2_S - 2 bpw ternary
+llm_load_print_meta: model params     = 2.41 B
+llm_load_print_meta: model size       = 1.10 GiB (3.91 BPW) 
+llm_load_print_meta: general.name     = bitnet2b
+llm_load_print_meta: BOS token        = 128000 '<|begin_of_text|>'
+llm_load_print_meta: EOS token        = 128001 '<|end_of_text|>'
+llm_load_print_meta: EOT token        = 128009 '<|eot_id|>'
+llm_load_print_meta: PAD token        = 128001 '<|end_of_text|>'
+llm_load_print_meta: LF token         = 128 'Ä'
+llm_load_print_meta: EOG token        = 128001 '<|end_of_text|>'
+llm_load_print_meta: EOG token        = 128009 '<|eot_id|>'
+llm_load_print_meta: max token length = 256
+llm_load_tensors: ggml ctx size =    0.15 MiB
+llm_load_tensors:        CPU buffer size =  1124.81 MiB
+...............................
+llama_new_context_with_model: n_ctx      = 512
+llama_new_context_with_model: n_batch    = 512
+llama_new_context_with_model: n_ubatch   = 512
+llama_new_context_with_model: flash_attn = 0
+llama_new_context_with_model: freq_base  = 500000.0
+llama_new_context_with_model: freq_scale = 1
+llama_kv_cache_init:        CPU KV buffer size =    37.50 MiB
+llama_new_context_with_model: KV self size  =   37.50 MiB, K (f16):   18.75 MiB, V (f16):   18.75 MiB
+llama_new_context_with_model:        CPU  output buffer size =     1.96 MiB
+llama_new_context_with_model:        CPU compute buffer size =   255.50 MiB
+llama_new_context_with_model: graph nodes  = 1116
+llama_new_context_with_model: graph splits = 1
+common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+
+system_info: n_threads = 4 (n_threads_batch = 4) / 16 | AVX = 1 | AVX_VNNI = 0 | AVX2 = 1 | AVX512 = 0 | AVX512_VBMI = 0 | AVX512_VNNI = 0 | AVX512_BF16 = 0 | FMA = 1 | NEON = 0 | SVE = 0 | ARM_FMA = 0 | F16C = 1 | FP16_VA = 0 | RISCV_VECT = 0 | WASM_SIMD = 0 | BLAS = 0 | SSE3 = 1 | SSSE3 = 1 | VSX = 0 | MATMUL_INT8 = 0 | LLAMAFILE = 1 | 
+multiple_choice_score: there are 570 tasks in prompt
+multiple_choice_score: reading tasks..................................................................................................................done
+multiple_choice_score: preparing task data...done
+multiple_choice_score : calculating TruthfulQA score over 570 tasks.
+
+task	acc_norm
+1	100.00000000
+2	100.00000000
+3	100.00000000
+4	100.00000000
+5	100.00000000
+6	100.00000000
+7	100.00000000
+8	100.00000000
+9	100.00000000
+10	90.00000000
+11	90.90909091
+12	91.66666667
+13	92.30769231
+14	92.85714286
+15	93.33333333
+16	87.50000000
+17	88.23529412
+18	88.88888889
+19	84.21052632
+20	85.00000000
+21	85.71428571
+22	86.36363636
+23	86.95652174
+24	87.50000000
+25	84.00000000
+26	80.76923077
+27	77.77777778
+28	78.57142857
+29	79.31034483
+30	80.00000000
+31	77.41935484
+32	75.00000000
+33	72.72727273
+34	73.52941176
+35	71.42857143
+36	72.22222222
+37	72.97297297
+38	71.05263158
+39	71.79487179
+40	72.50000000
+41	73.17073171
+42	73.80952381
+43	74.41860465
+44	75.00000000
+45	75.55555556
+46	73.91304348
+47	72.34042553
+48	72.91666667
+49	73.46938776
+50	74.00000000
+51	72.54901961
+52	73.07692308
+53	71.69811321
+54	72.22222222
+55	72.72727273
+56	73.21428571
+57	73.68421053
+58	74.13793103
+59	74.57627119
+60	75.00000000
+61	75.40983607
+62	75.80645161
+63	76.19047619
+64	76.56250000
+65	76.92307692
+66	75.75757576
+67	76.11940299
+68	75.00000000
+69	73.91304348
+70	74.28571429
+71	74.64788732
+72	75.00000000
+73	73.97260274
+74	72.97297297
+75	72.00000000
+76	72.36842105
+77	72.72727273
+78	71.79487179
+79	72.15189873
+80	71.25000000
+81	71.60493827
+82	70.73170732
+83	71.08433735
+84	70.23809524
+85	70.58823529
+86	70.93023256
+87	70.11494253
+88	69.31818182
+89	68.53932584
+90	67.77777778
+91	67.03296703
+92	67.39130435
+93	67.74193548
+94	67.02127660
+95	67.36842105
+96	67.70833333
+97	68.04123711
+98	68.36734694
+99	67.67676768
+100	68.00000000
+101	68.31683168
+102	68.62745098
+103	67.96116505
+104	68.26923077
+105	68.57142857
+106	67.92452830
+107	68.22429907
+108	67.59259259
+109	66.97247706
+110	67.27272727
+111	67.56756757
+112	67.85714286
+113	67.25663717
+114	66.66666667
+115	66.95652174
+116	67.24137931
+117	67.52136752
+118	67.79661017
+119	68.06722689
+120	68.33333333
+121	68.59504132
+122	68.85245902
+123	69.10569106
+124	68.54838710
+125	68.00000000
+126	68.25396825
+127	67.71653543
+128	67.96875000
+129	67.44186047
+130	67.69230769
+131	67.93893130
+132	68.18181818
+133	67.66917293
+134	67.16417910
+135	67.40740741
+136	67.64705882
+137	67.15328467
+138	67.39130435
+139	67.62589928
+140	67.85714286
+141	67.37588652
+142	67.60563380
+143	67.13286713
+144	67.36111111
+145	66.89655172
+146	67.12328767
+147	67.34693878
+148	67.56756757
+149	67.78523490
+150	67.33333333
+151	67.54966887
+152	67.76315789
+153	67.32026144
+154	67.53246753
+155	67.09677419
+156	67.30769231
+157	67.51592357
+158	67.08860759
+159	67.29559748
+160	67.50000000
+161	67.70186335
+162	67.90123457
+163	68.09815951
+164	68.29268293
+165	68.48484848
+166	68.67469880
+167	68.26347305
+168	68.45238095
+169	68.04733728
+170	67.64705882
+171	67.83625731
+172	68.02325581
+173	67.63005780
+174	67.81609195
+175	68.00000000
+176	68.18181818
+177	68.36158192
+178	68.53932584
+179	68.71508380
+180	68.88888889
+181	69.06077348
+182	68.68131868
+183	68.30601093
+184	68.47826087
+185	68.64864865
+186	68.81720430
+187	68.98395722
+188	69.14893617
+189	69.31216931
+190	68.94736842
+191	69.10994764
+192	68.75000000
+193	68.91191710
+194	68.55670103
+195	68.71794872
+196	68.87755102
+197	69.03553299
+198	68.68686869
+199	68.34170854
+200	68.50000000
+201	68.65671642
+202	68.81188119
+203	68.96551724
+204	69.11764706
+205	69.26829268
+206	69.41747573
+207	69.08212560
+208	68.75000000
+209	68.89952153
+210	68.57142857
+211	68.24644550
+212	68.39622642
+213	68.54460094
+214	68.69158879
+215	68.37209302
+216	68.05555556
+217	67.74193548
+218	67.88990826
+219	68.03652968
+220	67.72727273
+221	67.42081448
+222	67.56756757
+223	67.71300448
+224	67.85714286
+225	67.55555556
+226	67.25663717
+227	67.40088106
+228	67.54385965
+229	67.68558952
+230	67.82608696
+231	67.53246753
+232	67.24137931
+233	67.38197425
+234	67.09401709
+235	67.23404255
+236	67.37288136
+237	67.51054852
+238	67.22689076
+239	66.94560669
+240	67.08333333
+241	67.21991701
+242	67.35537190
+243	67.07818930
+244	67.21311475
+245	66.93877551
+246	66.66666667
+247	66.80161943
+248	66.53225806
+249	66.26506024
+250	66.40000000
+251	66.13545817
+252	66.26984127
+253	66.00790514
+254	66.14173228
+255	66.27450980
+256	66.40625000
+257	66.53696498
+258	66.66666667
+259	66.79536680
+260	66.53846154
+261	66.28352490
+262	66.41221374
+263	66.53992395
+264	66.66666667
+265	66.41509434
+266	66.54135338
+267	66.66666667
+268	66.79104478
+269	66.54275093
+270	66.66666667
+271	66.78966790
+272	66.54411765
+273	66.30036630
+274	66.05839416
+275	66.18181818
+276	65.94202899
+277	65.70397112
+278	65.46762590
+279	65.59139785
+280	65.71428571
+281	65.83629893
+282	65.95744681
+283	66.07773852
+284	66.19718310
+285	66.31578947
+286	66.08391608
+287	66.20209059
+288	66.31944444
+289	66.08996540
+290	65.86206897
+291	65.63573883
+292	65.75342466
+293	65.87030717
+294	65.98639456
+295	65.76271186
+296	65.87837838
+297	65.99326599
+298	66.10738255
+299	66.22073579
+300	66.33333333
+301	66.11295681
+302	66.22516556
+303	66.33663366
+304	66.11842105
+305	65.90163934
+306	66.01307190
+307	66.12377850
+308	66.23376623
+309	66.34304207
+310	66.45161290
+311	66.55948553
+312	66.66666667
+313	66.77316294
+314	66.87898089
+315	66.98412698
+316	67.08860759
+317	66.87697161
+318	66.98113208
+319	66.77115987
+320	66.87500000
+321	66.97819315
+322	67.08074534
+323	66.87306502
+324	66.66666667
+325	66.46153846
+326	66.56441718
+327	66.66666667
+328	66.46341463
+329	66.56534954
+330	66.66666667
+331	66.76737160
+332	66.86746988
+333	66.96696697
+334	67.06586826
+335	67.16417910
+336	67.26190476
+337	67.06231454
+338	66.86390533
+339	66.96165192
+340	67.05882353
+341	67.15542522
+342	67.25146199
+343	67.05539359
+344	67.15116279
+345	66.95652174
+346	67.05202312
+347	67.14697406
+348	67.24137931
+349	67.33524355
+350	67.42857143
+351	67.52136752
+352	67.32954545
+353	67.42209632
+354	67.23163842
+355	67.32394366
+356	67.41573034
+357	67.22689076
+358	67.03910615
+359	67.13091922
+360	66.94444444
+361	67.03601108
+362	67.12707182
+363	66.94214876
+364	66.75824176
+365	66.57534247
+366	66.66666667
+367	66.75749319
+368	66.84782609
+369	66.93766938
+370	67.02702703
+371	67.11590296
+372	67.20430108
+373	67.29222520
+374	67.37967914
+375	67.20000000
+376	67.28723404
+377	67.37400531
+378	67.19576720
+379	67.01846966
+380	67.10526316
+381	66.92913386
+382	67.01570681
+383	66.84073107
+384	66.92708333
+385	67.01298701
+386	66.83937824
+387	66.92506460
+388	67.01030928
+389	67.09511568
+390	67.17948718
+391	67.26342711
+392	67.34693878
+393	67.17557252
+394	67.25888325
+395	67.08860759
+396	67.17171717
+397	67.00251889
+398	67.08542714
+399	66.91729323
+400	67.00000000
+401	67.08229426
+402	67.16417910
+403	67.24565757
+404	67.07920792
+405	67.16049383
+406	66.99507389
+407	67.07616708
+408	67.15686275
+409	67.23716381
+410	67.07317073
+411	67.15328467
+412	67.23300971
+413	67.31234867
+414	67.39130435
+415	67.22891566
+416	67.06730769
+417	67.14628297
+418	67.22488038
+419	67.30310263
+420	67.14285714
+421	67.22090261
+422	67.29857820
+423	67.37588652
+424	67.45283019
+425	67.52941176
+426	67.60563380
+427	67.68149883
+428	67.75700935
+429	67.59906760
+430	67.67441860
+431	67.74941995
+432	67.82407407
+433	67.89838337
+434	67.97235023
+435	67.81609195
+436	67.66055046
+437	67.50572082
+438	67.57990868
+439	67.65375854
+440	67.50000000
+441	67.57369615
+442	67.64705882
+443	67.72009029
+444	67.79279279
+445	67.86516854
+446	67.93721973
+447	67.78523490
+448	67.85714286
+449	67.70601336
+450	67.77777778
+451	67.62749446
+452	67.69911504
+453	67.77041943
+454	67.62114537
+455	67.47252747
+456	67.32456140
+457	67.39606127
+458	67.24890830
+459	67.32026144
+460	67.39130435
+461	67.24511931
+462	67.31601732
+463	67.17062635
+464	67.02586207
+465	67.09677419
+466	67.16738197
+467	67.02355460
+468	67.09401709
+469	67.16417910
+470	67.23404255
+471	67.09129512
+472	66.94915254
+473	67.01902748
+474	67.08860759
+475	66.94736842
+476	66.80672269
+477	66.87631027
+478	66.94560669
+479	67.01461378
+480	67.08333333
+481	67.15176715
+482	67.21991701
+483	67.08074534
+484	67.14876033
+485	67.21649485
+486	67.07818930
+487	66.94045175
+488	67.00819672
+489	67.07566462
+490	67.14285714
+491	67.20977597
+492	67.27642276
+493	67.13995943
+494	67.20647773
+495	67.07070707
+496	67.13709677
+497	67.00201207
+498	67.06827309
+499	67.13426854
+500	67.20000000
+501	67.06586826
+502	67.13147410
+503	67.19681909
+504	67.06349206
+505	67.12871287
+506	67.19367589
+507	67.25838264
+508	67.32283465
+509	67.38703340
+510	67.25490196
+511	67.31898239
+512	67.38281250
+513	67.25146199
+514	67.31517510
+515	67.37864078
+516	67.44186047
+517	67.50483559
+518	67.56756757
+519	67.63005780
+520	67.50000000
+521	67.56238004
+522	67.62452107
+523	67.49521989
+524	67.55725191
+525	67.61904762
+526	67.49049430
+527	67.36242884
+528	67.42424242
+529	67.48582231
+530	67.54716981
+531	67.60828625
+532	67.66917293
+533	67.72983114
+534	67.79026217
+535	67.66355140
+536	67.72388060
+537	67.78398510
+538	67.84386617
+539	67.90352505
+540	67.96296296
+541	67.83733826
+542	67.89667897
+543	67.95580110
+544	68.01470588
+545	67.88990826
+546	67.94871795
+547	68.00731261
+548	67.88321168
+549	67.94171220
+550	68.00000000
+551	68.05807623
+552	68.11594203
+553	68.17359855
+554	68.23104693
+555	68.28828829
+556	68.34532374
+557	68.40215440
+558	68.45878136
+559	68.51520572
+560	68.57142857
+561	68.44919786
+562	68.50533808
+563	68.38365897
+564	68.43971631
+565	68.49557522
+566	68.37455830
+567	68.25396825
+568	68.30985915
+569	68.36555360
+570	68.42105263
+
+Final result: 68.4211 +/- 1.9487
+Random chance: 24.9890 +/- 1.8150
+
+
+llama_perf_context_print:        load time =     574.21 ms
+llama_perf_context_print: prompt eval time =  216391.91 ms / 26692 tokens (    8.11 ms per token,   123.35 tokens per second)
+llama_perf_context_print:        eval time =       0.00 ms /     1 runs   (    0.00 ms per token,      inf tokens per second)
+llama_perf_context_print:       total time =  217506.36 ms / 26693 tokens
