@@ -5,6 +5,7 @@ How it works:
   - Uses llama.cpp's `llama-perplexity` tool in its benchmark modes:
       WinoGrande : --winogrande       -f data/winogrande-debiased-eval.csv   (1267 questions)
       ARC-Easy   : --multiple-choice  -bf data/arc-easy-validation.bin       (570 questions)
+      WikiText-2 : perplexity mode    -f data/wikitext-2-raw/wiki.test.raw    (first WIKI_CHUNKS x 512 tokens)
   - BitNet runs on its own engine (bitnet.cpp, CPU).
   - The comparison models run on the new llama.cpp CUDA build (GPU) to save
     time. Accuracy does not depend on the hardware, only on the model.
@@ -17,6 +18,7 @@ Run from the repo root (C:\\Users\\levyq\\BitNet) with the bitnet-cpp env active
     python scripts\\measure_accuracy.py                       # everything
     python scripts\\measure_accuracy.py --bench arc           # only ARC-Easy
     python scripts\\measure_accuracy.py --bench arc --skip-bitnet
+    python scripts\\measure_accuracy.py --bench wikitext       # only WikiText-2 perplexity
 """
 
 import argparse
@@ -36,11 +38,17 @@ TIMEOUT_S = 3600   # safety limit per run (seconds)
 NEW_MC_PARALLEL = 8
 NEW_MC_CTX = 4096
 
+# WikiText-2: evaluate the first WIKI_CHUNKS chunks of CTX_SIZE (512) tokens each.
+# 100 chunks = 51,200 tokens: enough for a stable estimate, and keeps BitNet's
+# CPU run to roughly 10 minutes. Set to 0 to use the whole test set (~280 chunks).
+WIKI_CHUNKS = 100
+
 OLD_PPL = Path("external/BitNet/build/bin/Release/llama-perplexity.exe")   # bitnet.cpp, CPU
 NEW_PPL = Path("external/llama.cpp-cuda/llama-perplexity.exe")             # llama.cpp b13034, GPU
 
 WINOGRANDE = Path("data/winogrande-debiased-eval.csv")
 ARC_EASY = Path("data/arc-easy-validation.bin")
+WIKITEXT = Path("data/wikitext-2-raw/wiki.test.raw")
 
 # (name, engine, model file, paper ARC-Easy, paper WinoGrande)  -- paper values from Table 1
 MODELS = [
@@ -56,7 +64,8 @@ LOG_DIR = RESULTS_DIR / "accuracy_logs"
 OUT_CSV = RESULTS_DIR / "accuracy.csv"
 FIELDS = ["model",
           "winogrande_acc", "winogrande_err", "winogrande_n", "paper_winogrande",
-          "arc_easy_acc", "arc_easy_err", "arc_easy_n", "paper_arc_easy"]
+          "arc_easy_acc", "arc_easy_err", "arc_easy_n", "paper_arc_easy",
+          "wikitext_ppl", "wikitext_err", "wikitext_chunks"]
 
 # "Final Winogrande score(1267 tasks): 61.0892 +/- 1.3707"   (newer llama.cpp)
 FINAL_WG_RE = re.compile(r"Final Winogrande score\((\d+) tasks\):\s*([\d.]+)\s*\+/-\s*([\d.]+)")
@@ -65,6 +74,8 @@ WG_ROW_RE = re.compile(r"^\s*(\d+)\s+([\d.]+)\s+-?[\d.]+\s+-?[\d.]+\s+\d\s+\d\s*
 # "Final result: 56.0000 +/- 7.0912"   (multiple-choice / ARC)
 FINAL_MC_RE = re.compile(r"Final result:\s*([\d.]+)\s*\+/-\s*([\d.]+)")
 MC_TASKS_RE = re.compile(r"there are (\d+) tasks in prompt")
+# "Final estimate: PPL = 9.1234 +/- 0.05678"   (perplexity)
+FINAL_PPL_RE = re.compile(r"Final estimate: PPL = ([\d.]+)\s*\+/-\s*([\d.]+)")
 
 
 def run(engine: Path, model: Path, bench_args: list, multiple_choice: bool) -> str:
@@ -114,6 +125,14 @@ def parse_mc(log: str):
     return float(m.group(1)), float(m.group(2)), int(t.group(1)) if t else 0
 
 
+def parse_ppl(log: str):
+    """Return (perplexity, +/-)."""
+    m = FINAL_PPL_RE.search(log)
+    if not m:
+        return None, None
+    return float(m.group(1)), float(m.group(2))
+
+
 def load_existing() -> dict:
     """Read results/accuracy.csv if it exists, keyed by model name."""
     if not OUT_CSV.exists():
@@ -131,13 +150,15 @@ def as_float(v):
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--bench", choices=["all", "winogrande", "arc"], default="all")
+    parser.add_argument("--bench", choices=["all", "winogrande", "arc", "wikitext"], default="all")
     parser.add_argument("--skip-bitnet", action="store_true",
                         help="only run the comparison models")
     args = parser.parse_args()
 
     LOG_DIR.mkdir(parents=True, exist_ok=True)
-    for f in (WINOGRANDE, ARC_EASY):
+    needed = {"all": (WINOGRANDE, ARC_EASY, WIKITEXT), "winogrande": (WINOGRANDE,),
+              "arc": (ARC_EASY,), "wikitext": (WIKITEXT,)}[args.bench]
+    for f in needed:
         if not f.exists():
             raise SystemExit(f"Missing dataset: {f}")
 
@@ -172,6 +193,18 @@ def main() -> None:
                 print(f"  WARNING: no ARC-Easy score for {name}. Check {LOG_DIR}")
             row.update(arc_easy_acc=acc, arc_easy_err=err, arc_easy_n=n)
 
+        if args.bench in ("all", "wikitext"):
+            print(f"{name}: WikiText-2 perplexity ...")
+            bench = ["-f", str(WIKITEXT)]
+            if WIKI_CHUNKS > 0:
+                bench += ["--chunks", str(WIKI_CHUNKS)]
+            log = run(engine, model, bench, multiple_choice=False)
+            (LOG_DIR / f"{name}_wikitext2.txt").write_text(log, encoding="utf-8")
+            ppl, err = parse_ppl(log)
+            if ppl is None:
+                print(f"  WARNING: no perplexity for {name}. Check {LOG_DIR}")
+            row.update(wikitext_ppl=ppl, wikitext_err=err, wikitext_chunks=WIKI_CHUNKS or "all")
+
         results[name] = row
 
     # Write in the same model order every time
@@ -187,13 +220,14 @@ def main() -> None:
         return "-" if v is None else f"{v:.2f}"
 
     print()
-    header = f"{'model':<22}{'WinoGrande':>12}{'+/-':>7}{'paper':>8}{'ARC-Easy':>11}{'+/-':>7}{'paper':>8}"
+    header = (f"{'model':<22}{'WinoGrande':>12}{'+/-':>7}{'paper':>8}{'ARC-Easy':>11}{'+/-':>7}{'paper':>8}"
+              f"{'Wiki2 PPL':>11}{'+/-':>7}")
     print(header)
     print("-" * len(header))
     for r in rows:
         print(f"{r['model']:<22}{fmt(r.get('winogrande_acc')):>12}{fmt(r.get('winogrande_err')):>7}"
               f"{fmt(r.get('paper_winogrande')):>8}{fmt(r.get('arc_easy_acc')):>11}{fmt(r.get('arc_easy_err')):>7}"
-              f"{fmt(r.get('paper_arc_easy')):>8}")
+              f"{fmt(r.get('paper_arc_easy')):>8}{fmt(r.get('wikitext_ppl')):>11}{fmt(r.get('wikitext_err')):>7}")
     print(f"\nSaved {OUT_CSV} and logs in {LOG_DIR}")
 
 
