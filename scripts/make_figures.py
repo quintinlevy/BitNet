@@ -206,21 +206,39 @@ save(fig, "fig2_speed")
 
 # ---------------------------------------------------------------------------
 # Fig 3: runtime memory breakdown (stacked).
+# BitNet's weights are split into the ternary part and its 16-bit embedding table
+# (hatched), so the report's non-embedding figure lines up with the ternary part.
 # ---------------------------------------------------------------------------
+BITNET_EMBED_GB = 128256 * 2560 * 2 / 1e9     # vocab x hidden size x 2 bytes (16-bit) = 0.66 GB
+MIB_TO_GB = 1.048576 / 1000
+
 fig, ax = plt.subplots()
 mem_models = [m for m in MODELS if m in memory]
+weights = [num(memory[m]["weights_MiB"]) * MIB_TO_GB for m in mem_models]
+embed = [BITNET_EMBED_GB if m == "BitNet 2B" else 0.0 for m in mem_models]
+other_w = [w - e for w, e in zip(weights, embed)]
+kv = [num(memory[m]["kv_MiB"]) * MIB_TO_GB for m in mem_models]
+buf = [((num(memory[m]["compute_MiB"]) or 0) + (num(memory[m]["output_MiB"]) or 0)) * MIB_TO_GB
+       for m in mem_models]
+
+x = range(len(mem_models))
 bottom = [0.0] * len(mem_models)
-parts = [("Weights", ["weights_MiB"]), ("KV cache", ["kv_MiB"]), ("Buffers", ["compute_MiB", "output_MiB"])]
-for name, cols in parts:
-    vals = [sum(num(memory[m][c]) or 0 for c in cols) * 1.048576 / 1000 for m in mem_models]
-    ax.bar(mem_models, vals, bottom=bottom, label=name)
-    bottom = [b + v for b, v in zip(bottom, vals)]
+ax.bar(x, other_w, color="C0", label="Weights")
+bottom = other_w[:]
+if any(embed):
+    ax.bar(x, embed, bottom=bottom, color="C0", hatch="////", edgecolor="white", linewidth=0,
+           label="Embedding table (BitNet, 16-bit)")
+    bottom = [b + e for b, e in zip(bottom, embed)]
+ax.bar(x, kv, bottom=bottom, color="C1", label="KV cache")
+bottom = [b + k for b, k in zip(bottom, kv)]
+ax.bar(x, buf, bottom=bottom, color="C2", label="Buffers")
+
 for i, m in enumerate(mem_models):
     if m in PAPER_MEM_GB:
         ax.plot(i, PAPER_MEM_GB[m], marker="_", ms=14, mew=1.5, color="black",
-                label="Paper (non-embedding)" if i == 0 else None)
+                label="Report (non-embedding)" if i == 0 else None)
 ax.set_ylabel("Memory (GB)")
-ax.set_xticks(range(len(mem_models)))
+ax.set_xticks(list(x))
 ax.set_xticklabels(mem_models, rotation=20, ha="right")
 ax.legend(fontsize=7)
 save(fig, "fig3_memory")
