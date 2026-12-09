@@ -1,2 +1,3 @@
-pandas
+# Python packages for this repository's own scripts (scripts/*.py).
+# bitnet.cpp's own dependencies are installed from external/BitNet/requirements.txt.
 matplotlib
